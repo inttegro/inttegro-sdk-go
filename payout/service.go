@@ -65,6 +65,28 @@ func (s *Service) SetDestinations(ctx context.Context, destinations Destinations
 	return &resp.Settings, nil
 }
 
+// SetLimits sets the inclusive GHS payout range in minor currency units.
+func (s *Service) SetLimits(ctx context.Context, params SetLimitsParams) (*SettingsMutation, error) {
+	var resp struct {
+		Settings SettingsMutation `json:"settings"`
+	}
+	if err := s.client.Do(ctx, "POST", "/payouts/set_limits", params, &resp); err != nil {
+		return nil, err
+	}
+	return &resp.Settings, nil
+}
+
+// SetBTAgingSpec selects the balance-transaction aging rule used for payouts.
+func (s *Service) SetBTAgingSpec(ctx context.Context, params SetBTAgingSpecParams) (*SettingsMutation, error) {
+	var resp struct {
+		Settings SettingsMutation `json:"settings"`
+	}
+	if err := s.client.Do(ctx, "POST", "/payouts/set_bt_aging_spec", params, &resp); err != nil {
+		return nil, err
+	}
+	return &resp.Settings, nil
+}
+
 // Settings retrieves your current payout configuration.
 //
 // Returns payout schedule, destination accounts, and FX settings.

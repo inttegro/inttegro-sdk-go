@@ -14,6 +14,8 @@ func TestPayoutsUseCanonicalTypedContracts(t *testing.T) {
 	var setDestinationsBody struct {
 		Destinations payout.Destinations `json:"destinations"`
 	}
+	var setLimitsBody payout.SetLimitsParams
+	var setBTAgingSpecBody payout.SetBTAgingSpecParams
 	client, close := newTestClient(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		switch r.URL.Path {
@@ -21,9 +23,19 @@ func TestPayoutsUseCanonicalTypedContracts(t *testing.T) {
 			if err := json.NewDecoder(r.Body).Decode(&setDestinationsBody); err != nil {
 				t.Fatalf("decode set destinations request: %v", err)
 			}
-			_, _ = io.WriteString(w, `{"settings":{"destinations":{"ghs":"fa_ghs"},"id":"ps_123","limits":{"amount":{"min":{"currency":"ghs","value":25000},"max":{"currency":"ghs","value":9999999}}}}}`)
+			_, _ = io.WriteString(w, `{"settings":{"destinations":{"ghs":"fa_ghs"},"id":"ps_123","limits":{"amount":{"ghs":{"min":{"value":25000},"max":{"value":9999999}}}}}}`)
+		case "/payouts/set_limits":
+			if err := json.NewDecoder(r.Body).Decode(&setLimitsBody); err != nil {
+				t.Fatalf("decode set limits request: %v", err)
+			}
+			_, _ = io.WriteString(w, `{"settings":{"limits":{"amount":{"ghs":{"min":{"value":25000},"max":{"value":500000}}}}}}`)
+		case "/payouts/set_bt_aging_spec":
+			if err := json.NewDecoder(r.Body).Decode(&setBTAgingSpecBody); err != nil {
+				t.Fatalf("decode set aging request: %v", err)
+			}
+			_, _ = io.WriteString(w, `{"settings":{"limits":{"amount":{"ghs":{"min":{"value":25000},"max":{"value":500000}}}}}}`)
 		case "/payouts/settings":
-			_, _ = io.WriteString(w, `{"settings":{"destinations":{"ghs":"fa_ghs"},"fx_enabled":true,"limits":{"amount":{"min":{"currency":"ghs","value":25000},"max":{"currency":"ghs","value":9999999}}},"schedule":{"aging_spec":{"abide":"strict","public_id":"bt_aging_spec_168_hourly","label":"Seven days","t_plus":"168h"},"description":"Weekly payouts","interval":"weekly","name":"Weekly","schedule_on":"monday","type":"automatic"}}}`)
+			_, _ = io.WriteString(w, `{"settings":{"destinations":{"ghs":"fa_ghs"},"fx_enabled":true,"limits":{"amount":{"ghs":{"min":{"value":25000},"max":{"value":9999999}}}},"schedule":{"aging_spec":{"abide":"strict","public_id":"bt_aging_spec_168_hourly","label":"Seven days","t_plus":"168h"},"description":"Weekly payouts","interval":"weekly","name":"Weekly","schedule_on":"monday","type":"automatic"}}}`)
 		case "/payouts/page":
 			_, _ = io.WriteString(w, `{"page":{"number":1,"size":1,"payouts":[`+canonicalPayoutJSON+`]}}`)
 		default:
@@ -62,7 +74,7 @@ func TestPayoutsUseCanonicalTypedContracts(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Settings() error = %v", err)
 	}
-	if settings.Destinations.GHS != "fa_ghs" || settings.Limits.Amount.Min.Value != 25000 || settings.Limits.Amount.Max.Value != 9999999 || settings.Schedule == nil || settings.Schedule.AgingSpec.PublicID != "bt_aging_spec_168_hourly" || settings.Schedule.AgingSpec.TPlus != "168h" {
+	if settings.Destinations.GHS != "fa_ghs" || settings.Limits.Amount.GHS.Min.Value != 25000 || settings.Limits.Amount.GHS.Max.Value != 9999999 || settings.Schedule == nil || settings.Schedule.AgingSpec.PublicID != "bt_aging_spec_168_hourly" || settings.Schedule.AgingSpec.TPlus != "168h" {
 		t.Fatalf("typed lookup settings = %#v", settings)
 	}
 
@@ -70,8 +82,18 @@ func TestPayoutsUseCanonicalTypedContracts(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SetDestinations() error = %v", err)
 	}
-	if setDestinationsBody.Destinations.GHS != "fa_ghs" || mutation.Destinations == nil || mutation.Destinations.GHS != "fa_ghs" || mutation.Limits.Amount.Min.Value != 25000 {
+	if setDestinationsBody.Destinations.GHS != "fa_ghs" || mutation.Destinations == nil || mutation.Destinations.GHS != "fa_ghs" || mutation.Limits.Amount.GHS.Min.Value != 25000 {
 		t.Fatalf("typed destination request/response = %#v / %#v", setDestinationsBody, mutation)
+	}
+
+	limitsMutation, err := client.Payouts.SetLimits(ctx, payout.SetLimitsParams{Limits: payout.LimitsInput{Amount: payout.AmountLimitsInput{GHS: payout.AmountRangeInput{Min: 25000, Max: 500000}}}})
+	if err != nil || setLimitsBody.Limits.Amount.GHS.Max != 500000 || limitsMutation.Limits.Amount.GHS.Max.Value != 500000 {
+		t.Fatalf("typed limits request/response = %#v / %#v / %v", setLimitsBody, limitsMutation, err)
+	}
+
+	_, err = client.Payouts.SetBTAgingSpec(ctx, payout.SetBTAgingSpecParams{BTAgingSpec: payout.BTAgingSpecSelection{ID: payout.BTAgingSpecID48Hourly}})
+	if err != nil || setBTAgingSpecBody.BTAgingSpec.ID != payout.BTAgingSpecID48Hourly {
+		t.Fatalf("typed aging request = %#v / %v", setBTAgingSpecBody, err)
 	}
 
 	page, err := client.Payouts.Page(ctx, payout.PageParams{PageNumber: 1, PageSize: 256})

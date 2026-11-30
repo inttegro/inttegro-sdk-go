@@ -1,16 +1,24 @@
 package payout
 
-import "github.com/inttegro/inttegro-sdk-go/v14/money"
+// LimitValue is a payout limit expressed in the currency's smallest unit.
+type LimitValue struct {
+	Value int64 `json:"value"`
+}
 
 // AmountLimits is the inclusive payout amount range.
 type AmountLimits struct {
-	Min money.Amount `json:"min"`
-	Max money.Amount `json:"max"`
+	Min LimitValue `json:"min"`
+	Max LimitValue `json:"max"`
+}
+
+// AmountLimitsByCurrency is the closed set of currency-specific payout limits.
+type AmountLimitsByCurrency struct {
+	GHS AmountLimits `json:"ghs"`
 }
 
 // SettingsLimits contains platform limits applied to payouts.
 type SettingsLimits struct {
-	Amount AmountLimits `json:"amount"`
+	Amount AmountLimitsByCurrency `json:"amount"`
 }
 
 // SettingsLookup contains the complete payout configuration returned by
