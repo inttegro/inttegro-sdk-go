@@ -65,7 +65,12 @@ func (s *Service) SetDestinations(ctx context.Context, destinations Destinations
 	return &resp.Settings, nil
 }
 
-// SetLimits sets the inclusive GHS payout range in minor currency units.
+// SetLimits updates the inclusive payout amount range for GHS.
+//
+// Amounts are integral minor units, so 25000 represents GHS 250.00. Min must
+// not exceed Max, and both values must be permitted by the application's
+// operating policy. The returned SettingsMutation contains the effective
+// payout settings after the update.
 func (s *Service) SetLimits(ctx context.Context, params SetLimitsParams) (*SettingsMutation, error) {
 	var resp struct {
 		Settings SettingsMutation `json:"settings"`
@@ -76,7 +81,13 @@ func (s *Service) SetLimits(ctx context.Context, params SetLimitsParams) (*Setti
 	return &resp.Settings, nil
 }
 
-// SetBTAgingSpec selects the balance-transaction aging rule used for payouts.
+// SetBTAgingSpec selects when balance transactions become eligible for future
+// payouts.
+//
+// The selected canonical rule must be permitted by the application's operating
+// policy. Changing it does not rewrite payouts that have already been created.
+// The returned SettingsMutation contains the effective payout settings after
+// the update.
 func (s *Service) SetBTAgingSpec(ctx context.Context, params SetBTAgingSpecParams) (*SettingsMutation, error) {
 	var resp struct {
 		Settings SettingsMutation `json:"settings"`

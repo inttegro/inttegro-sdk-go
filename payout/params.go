@@ -21,27 +21,31 @@ type PageParams struct {
 }
 
 // AmountRangeInput is an inclusive GHS payout range expressed in pesewas.
+// Min is the smallest permitted payout and must not exceed Max.
 type AmountRangeInput struct {
 	Min int64 `json:"min"`
 	Max int64 `json:"max"`
 }
 
-// AmountLimitsInput is the closed currency-specific payout-limit input.
+// AmountLimitsInput contains the currency-specific ranges accepted by the
+// payout limits operation. The current public request shape accepts only GHS.
 type AmountLimitsInput struct {
 	GHS AmountRangeInput `json:"ghs"`
 }
 
-// LimitsInput contains typed payout amount limits.
+// LimitsInput contains typed payout amount limits to update.
 type LimitsInput struct {
 	Amount AmountLimitsInput `json:"amount"`
 }
 
-// SetLimitsParams is the complete request for setting payout limits.
+// SetLimitsParams is the request for updating the application's payout amount
+// limits.
 type SetLimitsParams struct {
 	Limits LimitsInput `json:"limits"`
 }
 
-// BTAgingSpecID identifies a supported balance-transaction aging rule.
+// BTAgingSpecID identifies a canonical balance-transaction aging rule accepted
+// by the payout API.
 type BTAgingSpecID string
 
 const (
@@ -51,12 +55,13 @@ const (
 	BTAgingSpecID168Hourly BTAgingSpecID = "bt_aging_spec_168_hourly"
 )
 
-// BTAgingSpecSelection selects the payout aging rule by its stable ID.
+// BTAgingSpecSelection selects the payout aging rule by its stable public ID.
 type BTAgingSpecSelection struct {
 	ID BTAgingSpecID `json:"id"`
 }
 
-// SetBTAgingSpecParams is the complete request for setting payout aging.
+// SetBTAgingSpecParams is the request for changing payout balance-transaction
+// aging.
 type SetBTAgingSpecParams struct {
 	BTAgingSpec BTAgingSpecSelection `json:"bt_aging_spec"`
 }
