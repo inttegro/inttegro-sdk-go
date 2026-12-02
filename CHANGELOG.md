@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 14.1.0 - 2026-12-02
+
+- Added strongly typed payout settings operations for configuring GHS amount
+  limits and selecting the balance-transaction aging specification.
+
 ## 14.0.0 - 2026-11-23
 
 - Breaking: changed the module and import path to
