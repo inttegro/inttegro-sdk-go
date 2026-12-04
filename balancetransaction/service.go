@@ -20,7 +20,7 @@ import (
 // Example:
 //
 //	transactions, err := client.BalanceTransactions.Page(ctx, balancetransaction.PageParams{
-//	    PageSize: 100,
+//	    PageSize: 256, // PageNumber defaults to 1.
 //	})
 //	for _, tx := range transactions {
 //	    sourceID, _ := tx.SourceID()
@@ -52,7 +52,7 @@ func (s *Service) Page(ctx context.Context, params PageParams) ([]BalanceTransac
 			Transactions []BalanceTransaction `json:"transactions"`
 		} `json:"page"`
 	}
-	if err := s.client.Do(ctx, "POST", "/balance_transactions/page", params, &resp); err != nil {
+	if err := s.client.Do(ctx, "POST", "/balance_transactions/page", params.withDefaults(), &resp); err != nil {
 		return nil, err
 	}
 	return resp.Page.Transactions, nil

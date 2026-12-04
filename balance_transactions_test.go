@@ -1,12 +1,70 @@
 package inttegro
 
 import (
+	"context"
 	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"reflect"
 	"testing"
 
 	"github.com/inttegro/inttegro-sdk-go/v14/balancetransaction"
 	"github.com/inttegro/inttegro-sdk-go/v14/payment"
 )
+
+func TestBalanceTransactionPageSendsPaginationDefaults(t *testing.T) {
+	tests := []struct {
+		name   string
+		params balancetransaction.PageParams
+		want   map[string]any
+	}{
+		{
+			name: "zero value",
+			want: map[string]any{"page_number": float64(1), "page_size": float64(20)},
+		},
+		{
+			name:   "page size only",
+			params: balancetransaction.PageParams{PageSize: 256},
+			want:   map[string]any{"page_number": float64(1), "page_size": float64(256)},
+		},
+		{
+			name:   "page number only",
+			params: balancetransaction.PageParams{PageNumber: 4},
+			want:   map[string]any{"page_number": float64(4), "page_size": float64(20)},
+		},
+		{
+			name:   "explicit values",
+			params: balancetransaction.PageParams{PageNumber: 7, PageSize: 64},
+			want:   map[string]any{"page_number": float64(7), "page_size": float64(64)},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var got map[string]any
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.URL.Path != "/balance_transactions/page" {
+					t.Fatalf("path = %q, want /balance_transactions/page", r.URL.Path)
+				}
+				if err := json.NewDecoder(r.Body).Decode(&got); err != nil {
+					t.Fatalf("decode request: %v", err)
+				}
+				w.Header().Set("Content-Type", "application/json")
+				_, _ = io.WriteString(w, `{"page":{"number":1,"size":0,"transactions":[]}}`)
+			}))
+			defer server.Close()
+
+			client := NewClient("sk_test", WithBaseURL(server.URL))
+			if _, err := client.BalanceTransactions.Page(context.Background(), tt.params); err != nil {
+				t.Fatalf("Page() error = %v", err)
+			}
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Fatalf("outgoing JSON = %#v, want %#v", got, tt.want)
+			}
+		})
+	}
+}
 
 func TestBalanceTransactionDeserializesSemanticSources(t *testing.T) {
 	tests := []struct {
