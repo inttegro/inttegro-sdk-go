@@ -1,4 +1,4 @@
 package inttegro
 
 // Version is the semantic version of this SDK.
-const Version = "14.1.0"
+const Version = "14.2.0"
