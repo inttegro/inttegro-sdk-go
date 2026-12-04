@@ -97,7 +97,9 @@ import (
 	"github.com/inttegro/inttegro-sdk-go/v14/broadcast"
 	"github.com/inttegro/inttegro-sdk-go/v14/childrenpolicy"
 	"github.com/inttegro/inttegro-sdk-go/v14/chime"
+	"github.com/inttegro/inttegro-sdk-go/v14/coupon"
 	"github.com/inttegro/inttegro-sdk-go/v14/customer"
+	"github.com/inttegro/inttegro-sdk-go/v14/discount"
 	resourcefile "github.com/inttegro/inttegro-sdk-go/v14/file"
 	"github.com/inttegro/inttegro-sdk-go/v14/filelink"
 	"github.com/inttegro/inttegro-sdk-go/v14/filereference"
@@ -110,6 +112,7 @@ import (
 	"github.com/inttegro/inttegro-sdk-go/v14/payout"
 	"github.com/inttegro/inttegro-sdk-go/v14/price"
 	"github.com/inttegro/inttegro-sdk-go/v14/product"
+	"github.com/inttegro/inttegro-sdk-go/v14/promotion"
 	"github.com/inttegro/inttegro-sdk-go/v14/purchaseintent"
 	"github.com/inttegro/inttegro-sdk-go/v14/refund"
 	"github.com/inttegro/inttegro-sdk-go/v14/response"
@@ -219,6 +222,15 @@ type Client struct {
 
 	// Prices provides access to catalog prices.
 	Prices *price.Service
+
+	// Coupons provides reusable coupon-code management.
+	Coupons *coupon.Service
+
+	// Discounts provides eligibility, scope, and benefit rule management.
+	Discounts *discount.Service
+
+	// Promotions schedules and activates coupons or discounts.
+	Promotions *promotion.Service
 
 	// Spec provides access to country specifications and supported features.
 	// Query supported currencies, payment methods, and payout schedules by country.
@@ -380,6 +392,9 @@ func NewClient(apiKey string, opts ...ClientOption) *Client {
 	c.Customers = customer.NewService(c)
 	c.Products = product.NewService(c)
 	c.Prices = price.NewService(c)
+	c.Coupons = coupon.NewService(c)
+	c.Discounts = discount.NewService(c)
+	c.Promotions = promotion.NewService(c)
 	c.Spec = spec.NewService(c)
 	c.Apps = app.NewService(c)
 	c.ChildrenPolicies = childrenpolicy.NewService(c)
