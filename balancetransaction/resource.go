@@ -4,8 +4,19 @@ import (
 	"time"
 
 	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/payout"
 )
+
+// Amount is the balance-transaction amount returned by the API. Available,
+// Pending, and Spent are present together only for payment transactions; their
+// pointers preserve deployed zero values without broadening refund or payout
+// wire shapes.
+type Amount struct {
+	Currency  money.Currency `json:"currency"`
+	Value     int64          `json:"value"`
+	Available *int64         `json:"available,omitempty"`
+	Pending   *int64         `json:"pending,omitempty"`
+	Spent     *int64         `json:"spent,omitempty"`
+}
 
 // BalanceTransaction represents a merchant balance entry caused by a payment,
 // refund, or payout. Exactly one source ID is present, matching Type.
@@ -30,8 +41,8 @@ type BalanceTransaction struct {
 	// OrderID is present for payment and refund entries and omitted for payouts.
 	OrderID string `json:"order_id,omitempty"`
 
-	// Amount is the transaction amount in the public money shape.
-	Amount money.Amount `json:"amount"`
+	// Amount includes the payment partition only when Type is payment.
+	Amount Amount `json:"amount"`
 
 	// Allocations contains every current pending and completed allocation of a
 	// payment transaction. Released allocations are omitted.
@@ -59,9 +70,6 @@ type BalanceTransaction struct {
 
 	// CreatedAt is when the balance transaction was created (ISO 8601).
 	CreatedAt time.Time `json:"created_at"`
-
-	// PayoutConfiguration is the routing used when this transaction is paid out.
-	PayoutConfiguration *payout.Configuration `json:"payout_configuration,omitempty"`
 }
 
 // Allocation is a caller-safe record of part of a payment balance transaction

@@ -75,7 +75,7 @@ func TestBalanceTransactionDeserializesSemanticSources(t *testing.T) {
 	}{
 		{
 			name:       "payment",
-			body:       `{"id":"bt_payment","type":"payment","payment_id":"py_123","order_id":"or_123","amount":{"currency":"GHS","value":2500},"available_amount":{"currency":"GHS","value":1500},"pending_amount":{"currency":"GHS","value":1000},"spent_amount":{"currency":"GHS","value":0},"allocations":[{"id":"bta_123","type":"payout","status":"pending","payout":{"id":"po_123","amount":{"currency":"GHS","value":1000}},"created_at":"2026-08-31T12:01:00Z","updated_at":"2026-08-31T12:01:00Z"}],"created_at":"2026-08-31T12:00:00Z"}`,
+			body:       `{"id":"bt_payment","type":"payment","payment_id":"py_123","order_id":"or_123","amount":{"currency":"GHS","value":2500,"available":1500,"pending":1000,"spent":0},"available_amount":{"currency":"GHS","value":1500},"pending_amount":{"currency":"GHS","value":1000},"spent_amount":{"currency":"GHS","value":0},"allocations":[{"id":"bta_123","type":"payout","status":"pending","payout":{"id":"po_123","amount":{"currency":"GHS","value":1000}},"created_at":"2026-08-31T12:01:00Z","updated_at":"2026-08-31T12:01:00Z"}],"created_at":"2026-08-31T12:00:00Z"}`,
 			wantType:   balancetransaction.TypePayment,
 			wantSource: "py_123",
 		},
@@ -103,6 +103,12 @@ func TestBalanceTransactionDeserializesSemanticSources(t *testing.T) {
 				t.Fatalf("required fields were not decoded: %#v", txn)
 			}
 			if tt.name == "payment" {
+				if txn.Amount.Available == nil || *txn.Amount.Available != 1500 {
+					t.Fatalf("amount.available = %v, want 1500", txn.Amount.Available)
+				}
+				if txn.Amount.Spent == nil || *txn.Amount.Spent != 0 {
+					t.Fatalf("amount.spent = %v, want present zero", txn.Amount.Spent)
+				}
 				if len(txn.Allocations) != 1 || txn.Allocations[0].Payout == nil {
 					t.Fatalf("allocations were not decoded: %#v", txn.Allocations)
 				}
