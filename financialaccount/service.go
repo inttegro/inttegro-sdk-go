@@ -25,7 +25,7 @@ import (
 //	    Reference: "main_wallet",
 //	    Currency: "ghs",
 //	    PushConfiguration: &financialaccount.PullPushConfig{Enabled: inttegro.Bool(true)},
-//	    Wallet: &wallet.Config{...},
+//	    Wallet: &wallet.Wallet{...},
 //	})
 //
 // Learn more: https://studio.inttegro.com/set-up-financial-account

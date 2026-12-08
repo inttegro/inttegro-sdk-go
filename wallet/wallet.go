@@ -15,8 +15,8 @@ type MobileMoney struct {
 	Network       paymentmethod.MobileMoneyNetwork `json:"network"`
 }
 
-// Config describes a wallet attached to a financial account.
-type Config struct {
+// Wallet describes a wallet attached to a financial account.
+type Wallet struct {
 	Type        Type         `json:"type"`
 	MobileMoney *MobileMoney `json:"mobile_money,omitempty"`
 }

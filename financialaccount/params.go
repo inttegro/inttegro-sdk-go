@@ -22,7 +22,7 @@ import (
 //	    PushConfiguration: &financialaccount.PullPushConfig{
 //	        Enabled: inttegro.Bool(true),
 //	    },
-//	    Wallet: &wallet.Config{
+//	    Wallet: &wallet.Wallet{
 //	        Type: wallet.TypeMobileMoney,
 //	        MobileMoney: &wallet.MobileMoney{
 //	            AccountNumber: "+233244123456",
@@ -64,10 +64,10 @@ type CreateParams struct {
 	PushConfiguration *PullPushConfig `json:"push_configuration,omitempty"`
 
 	// Wallet contains mobile money wallet details (required when Type is "wallet").
-	Wallet *wallet.Config `json:"wallet,omitempty"`
+	Wallet *wallet.Wallet `json:"wallet,omitempty"`
 
 	// BankAccount contains bank account details (required when Type is "bank_account").
-	BankAccount *bankaccount.Config `json:"bank_account,omitempty"`
+	BankAccount *bankaccount.BankAccount `json:"bank_account,omitempty"`
 
 	// DoshAccount contains Dosh wallet details (required when Type is "dosh_account").
 	DoshAccount *DoshAccount `json:"dosh_account,omitempty"`

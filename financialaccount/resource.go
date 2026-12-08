@@ -43,10 +43,10 @@ type FinancialAccount struct {
 	PushConfiguration *PullPushConfig `json:"push_configuration,omitempty"`
 
 	// Wallet contains mobile money wallet details (when Type is "wallet").
-	Wallet *wallet.Config `json:"wallet,omitempty"`
+	Wallet *wallet.Wallet `json:"wallet,omitempty"`
 
 	// BankAccount contains bank account details (when Type is "bank_account").
-	BankAccount *bankaccount.Config `json:"bank_account,omitempty"`
+	BankAccount *bankaccount.BankAccount `json:"bank_account,omitempty"`
 
 	// DoshAccount contains Dosh wallet details (when Type is "dosh_account").
 	DoshAccount *DoshAccount `json:"dosh_account,omitempty"`

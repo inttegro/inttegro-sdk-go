@@ -36,8 +36,8 @@ type GhanaBankAccount struct {
 	Holder    Owner  `json:"holder"`
 }
 
-// Config describes a bank account attached to a financial account.
-type Config struct {
+// BankAccount describes a bank account attached to a financial account.
+type BankAccount struct {
 	ID               string            `json:"id,omitempty"`
 	Type             Type              `json:"type"`
 	GhanaBankAccount *GhanaBankAccount `json:"ghana_bank_account,omitempty"`
