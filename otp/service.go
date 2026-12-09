@@ -3,8 +3,8 @@ package otp
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/internal/transport"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/internal/transport"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 // OtpService manages one-time password generation and verification.

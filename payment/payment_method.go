@@ -3,7 +3,7 @@ package payment
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/paymentmethod"
+	"github.com/inttegro/inttegro-sdk-go/v15/paymentmethod"
 )
 
 type PaymentMethod struct {

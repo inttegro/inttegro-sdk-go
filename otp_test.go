@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/otp"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/otp"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 func TestOtpUsesTypedRequestsAndResponses(t *testing.T) {

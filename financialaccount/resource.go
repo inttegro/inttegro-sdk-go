@@ -3,9 +3,9 @@ package financialaccount
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/bankaccount"
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
-	"github.com/inttegro/inttegro-sdk-go/v14/wallet"
+	"github.com/inttegro/inttegro-sdk-go/v15/bankaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/wallet"
 )
 
 // FinancialAccount represents a connected payout destination account.

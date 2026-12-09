@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
 )
 
 func TestCreateParamsUseTypedAddressesAndCustomData(t *testing.T) {

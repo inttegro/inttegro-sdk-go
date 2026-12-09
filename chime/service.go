@@ -3,9 +3,9 @@ package chime
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/broadcast"
-	"github.com/inttegro/inttegro-sdk-go/v14/internal/transport"
-	"github.com/inttegro/inttegro-sdk-go/v14/schedule"
+	"github.com/inttegro/inttegro-sdk-go/v15/broadcast"
+	"github.com/inttegro/inttegro-sdk-go/v15/internal/transport"
+	"github.com/inttegro/inttegro-sdk-go/v15/schedule"
 )
 
 // ChimesService sends and manages notification messages (SMS and email).

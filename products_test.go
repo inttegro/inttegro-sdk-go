@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/app"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/price"
-	"github.com/inttegro/inttegro-sdk-go/v14/product"
+	"github.com/inttegro/inttegro-sdk-go/v15/app"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/price"
+	"github.com/inttegro/inttegro-sdk-go/v15/product"
 )
 
 func TestProductsEndpointsMatchSpec(t *testing.T) {

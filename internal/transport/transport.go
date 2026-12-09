@@ -7,8 +7,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
-	"github.com/inttegro/inttegro-sdk-go/v14/response"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/response"
 )
 
 // Client is implemented by the root inttegro.Client.

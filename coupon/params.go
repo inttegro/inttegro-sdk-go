@@ -1,8 +1,8 @@
 package coupon
 
 import (
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
 )
 
 type AmountOffParams struct {

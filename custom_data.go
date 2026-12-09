@@ -1,6 +1,6 @@
 package inttegro
 
-import "github.com/inttegro/inttegro-sdk-go/v14/customdata"
+import "github.com/inttegro/inttegro-sdk-go/v15/customdata"
 
 const (
 	MaxCustomDataKeyBytes = customdata.MaxKeyBytes

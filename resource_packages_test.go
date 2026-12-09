@@ -12,14 +12,14 @@ import (
 	"strings"
 	"testing"
 
-	inttegro "github.com/inttegro/inttegro-sdk-go/v14"
-	"github.com/inttegro/inttegro-sdk-go/v14/payment"
-	"github.com/inttegro/inttegro-sdk-go/v14/product"
-	"github.com/inttegro/inttegro-sdk-go/v14/purchaseintent"
-	"github.com/inttegro/inttegro-sdk-go/v14/refund"
+	inttegro "github.com/inttegro/inttegro-sdk-go/v15"
+	"github.com/inttegro/inttegro-sdk-go/v15/payment"
+	"github.com/inttegro/inttegro-sdk-go/v15/product"
+	"github.com/inttegro/inttegro-sdk-go/v15/purchaseintent"
+	"github.com/inttegro/inttegro-sdk-go/v15/refund"
 )
 
-const modulePath = "github.com/inttegro/inttegro-sdk-go/v14"
+const modulePath = "github.com/inttegro/inttegro-sdk-go/v15"
 
 func TestClientUsesResourceOwnedServices(t *testing.T) {
 	client := inttegro.NewClient("sk_test_resource_packages")

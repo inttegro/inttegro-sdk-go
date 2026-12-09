@@ -3,8 +3,8 @@ package price
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/product"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/product"
 )
 
 type Page struct {

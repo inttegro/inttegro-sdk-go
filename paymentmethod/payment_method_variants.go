@@ -3,7 +3,7 @@ package paymentmethod
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/bankaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/bankaccount"
 )
 
 // MobileMoneyNetwork identifies a supported mobile money network.

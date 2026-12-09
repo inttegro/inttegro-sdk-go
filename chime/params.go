@@ -3,8 +3,8 @@ package chime
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 type PageParams struct {

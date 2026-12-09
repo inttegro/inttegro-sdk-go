@@ -3,8 +3,8 @@ package customer
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
 )
 
 // CustomerData captures inline customer information for order creation.

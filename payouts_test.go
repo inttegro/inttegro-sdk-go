@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/payout"
+	"github.com/inttegro/inttegro-sdk-go/v15/payout"
 )
 
 func TestPayoutsUseCanonicalTypedContracts(t *testing.T) {

@@ -3,9 +3,9 @@ package refund_test
 import (
 	"context"
 
-	inttegro "github.com/inttegro/inttegro-sdk-go/v14"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/refund"
+	inttegro "github.com/inttegro/inttegro-sdk-go/v15"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/refund"
 )
 
 func ExampleService_Create() {

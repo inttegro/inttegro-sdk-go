@@ -1,4 +1,4 @@
-module github.com/inttegro/inttegro-sdk-go/v14
+module github.com/inttegro/inttegro-sdk-go/v15
 
 go 1.26.0
 

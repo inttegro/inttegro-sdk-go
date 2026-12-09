@@ -3,7 +3,7 @@ package schedule
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/internal/transport"
+	"github.com/inttegro/inttegro-sdk-go/v15/internal/transport"
 )
 
 // SchedulesService manages scheduled chimes.

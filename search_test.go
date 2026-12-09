@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/search"
+	"github.com/inttegro/inttegro-sdk-go/v15/search"
 )
 
 func TestResourceSearchEndpointsUseTypedContract(t *testing.T) {

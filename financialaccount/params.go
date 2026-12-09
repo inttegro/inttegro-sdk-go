@@ -1,9 +1,9 @@
 package financialaccount
 
 import (
-	"github.com/inttegro/inttegro-sdk-go/v14/bankaccount"
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
-	"github.com/inttegro/inttegro-sdk-go/v14/wallet"
+	"github.com/inttegro/inttegro-sdk-go/v15/bankaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/wallet"
 )
 
 // FinancialAccountCreateParams creates a payout destination account.

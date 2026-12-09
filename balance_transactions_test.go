@@ -9,8 +9,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/balancetransaction"
-	"github.com/inttegro/inttegro-sdk-go/v14/payment"
+	"github.com/inttegro/inttegro-sdk-go/v15/balancetransaction"
+	"github.com/inttegro/inttegro-sdk-go/v15/payment"
 )
 
 func TestBalanceTransactionPageSendsPaginationDefaults(t *testing.T) {

@@ -1,9 +1,9 @@
 package order
 
 import (
-	"github.com/inttegro/inttegro-sdk-go/v14/bankaccount"
-	"github.com/inttegro/inttegro-sdk-go/v14/financialaccount"
-	"github.com/inttegro/inttegro-sdk-go/v14/wallet"
+	"github.com/inttegro/inttegro-sdk-go/v15/bankaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/financialaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/wallet"
 )
 
 // OrderPayoutSettings overrides payout configuration for a single order.

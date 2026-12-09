@@ -3,7 +3,7 @@ package balancetransaction
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
 )
 
 // Amount is the balance-transaction amount returned by the API. Available,

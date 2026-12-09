@@ -3,8 +3,8 @@ package paymentmethod
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/internal/transport"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/internal/transport"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 // PaymentMethodsService manages payment method tokenization, verification, and deletion.

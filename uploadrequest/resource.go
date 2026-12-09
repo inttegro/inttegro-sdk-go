@@ -1,6 +1,6 @@
 package uploadrequest
 
-import "github.com/inttegro/inttegro-sdk-go/v14/customdata"
+import "github.com/inttegro/inttegro-sdk-go/v15/customdata"
 
 type Constraints struct {
 	ContentTypes []string `json:"content_types,omitempty"`
