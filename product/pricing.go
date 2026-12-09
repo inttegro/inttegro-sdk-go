@@ -1,7 +1,7 @@
 package product
 
 import (
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
 )
 
 // PriceType identifies the definition carried by an embedded product price.

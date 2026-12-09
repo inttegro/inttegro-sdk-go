@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/customer"
-	"github.com/inttegro/inttegro-sdk-go/v14/order"
+	"github.com/inttegro/inttegro-sdk-go/v15/customer"
+	"github.com/inttegro/inttegro-sdk-go/v15/order"
 )
 
 func TestOrderDocumentDeliveryEndpointsMatchSpec(t *testing.T) {

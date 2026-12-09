@@ -3,8 +3,8 @@ package order
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/paymentmethod"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/paymentmethod"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 // Pay initiates payment for an existing order.

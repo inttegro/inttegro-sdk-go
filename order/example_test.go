@@ -3,11 +3,11 @@ package order_test
 import (
 	"context"
 
-	inttegro "github.com/inttegro/inttegro-sdk-go/v14"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/order"
-	"github.com/inttegro/inttegro-sdk-go/v14/price"
-	"github.com/inttegro/inttegro-sdk-go/v14/product"
+	inttegro "github.com/inttegro/inttegro-sdk-go/v15"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/order"
+	"github.com/inttegro/inttegro-sdk-go/v15/price"
+	"github.com/inttegro/inttegro-sdk-go/v15/product"
 )
 
 func ExampleService_Create() {

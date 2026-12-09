@@ -1,9 +1,9 @@
 package order
 
 import (
-	"github.com/inttegro/inttegro-sdk-go/v14/bankaccount"
-	"github.com/inttegro/inttegro-sdk-go/v14/financialaccount"
-	"github.com/inttegro/inttegro-sdk-go/v14/wallet"
+	"github.com/inttegro/inttegro-sdk-go/v15/bankaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/financialaccount"
+	"github.com/inttegro/inttegro-sdk-go/v15/wallet"
 )
 
 // OrderPayoutSettings overrides payout configuration for a single order.
@@ -30,10 +30,10 @@ type PayoutFinancialAccount struct {
 	Type financialaccount.Type `json:"type"`
 
 	// Wallet contains mobile money details when Type is "wallet".
-	Wallet *wallet.Config `json:"wallet,omitempty"`
+	Wallet *wallet.Wallet `json:"wallet,omitempty"`
 
 	// BankAccount contains bank account details when Type is "bank_account".
-	BankAccount *bankaccount.Config `json:"bank_account,omitempty"`
+	BankAccount *bankaccount.BankAccount `json:"bank_account,omitempty"`
 
 	// DoshAccount is present when Type is "dosh_account".
 	DoshAccount *DoshAccount `json:"dosh_account,omitempty"`

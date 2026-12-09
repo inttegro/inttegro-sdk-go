@@ -1,6 +1,6 @@
 package file
 
-import "github.com/inttegro/inttegro-sdk-go/v14/customdata"
+import "github.com/inttegro/inttegro-sdk-go/v15/customdata"
 
 // File represents an uploaded file.
 type File struct {

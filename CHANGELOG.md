@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 15.0.0 - 2026-12-09
+
+- Breaking: changed the module and import path to `github.com/inttegro/inttegro-sdk-go/v15`.
+- Breaking: renamed `bankaccount.Config` to `bankaccount.BankAccount` and `wallet.Config` to `wallet.Wallet`.
+- Breaking: aligned balance-transaction models to the public contract, including payment amount partitions.
+- Defaulted balance-transaction pagination to page 1 with page size 20 when callers omit those fields.
+
 ## 14.2.0 - 2026-12-04
 
 - Added typed coupon, discount, and promotion resources covering their complete
@@ -15,7 +22,7 @@
 ## 14.0.0 - 2026-11-23
 
 - Breaking: changed the module and import path to
-  `github.com/inttegro/inttegro-sdk-go/v14`.
+  `github.com/inttegro/inttegro-sdk-go/v15`.
 - Breaking: removed provider-specific Chime delivery-event fields, legacy OTP
   gateway selection, and private document-delivery failure details.
 - Replaced known `map[string]any` request and response shapes with typed

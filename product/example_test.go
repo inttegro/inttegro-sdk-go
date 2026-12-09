@@ -3,8 +3,8 @@ package product_test
 import (
 	"context"
 
-	inttegro "github.com/inttegro/inttegro-sdk-go/v14"
-	"github.com/inttegro/inttegro-sdk-go/v14/product"
+	inttegro "github.com/inttegro/inttegro-sdk-go/v15"
+	"github.com/inttegro/inttegro-sdk-go/v15/product"
 )
 
 func ExampleService_Create() {

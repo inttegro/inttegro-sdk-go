@@ -3,9 +3,9 @@ package filelink
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/file"
-	"github.com/inttegro/inttegro-sdk-go/v14/internal/transport"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/file"
+	"github.com/inttegro/inttegro-sdk-go/v15/internal/transport"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 type Service struct {

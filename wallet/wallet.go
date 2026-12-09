@@ -1,7 +1,7 @@
 // Package wallet provides wallet values.
 package wallet
 
-import "github.com/inttegro/inttegro-sdk-go/v14/paymentmethod"
+import "github.com/inttegro/inttegro-sdk-go/v15/paymentmethod"
 
 // Type identifies a wallet implementation.
 type Type string
@@ -15,8 +15,8 @@ type MobileMoney struct {
 	Network       paymentmethod.MobileMoneyNetwork `json:"network"`
 }
 
-// Config describes a wallet attached to a financial account.
-type Config struct {
+// Wallet describes a wallet attached to a financial account.
+type Wallet struct {
 	Type        Type         `json:"type"`
 	MobileMoney *MobileMoney `json:"mobile_money,omitempty"`
 }

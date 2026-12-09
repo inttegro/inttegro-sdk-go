@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/checkout"
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
-	"github.com/inttegro/inttegro-sdk-go/v14/customer"
-	"github.com/inttegro/inttegro-sdk-go/v14/paymentmethod"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
-	"github.com/inttegro/inttegro-sdk-go/v14/response"
+	"github.com/inttegro/inttegro-sdk-go/v15/checkout"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/customer"
+	"github.com/inttegro/inttegro-sdk-go/v15/paymentmethod"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/response"
 )
 
 // Create creates a new order.

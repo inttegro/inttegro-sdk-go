@@ -1,6 +1,6 @@
 package order
 
-import "github.com/inttegro/inttegro-sdk-go/v14/customdata"
+import "github.com/inttegro/inttegro-sdk-go/v15/customdata"
 
 type Invoice struct {
 	Number string        `json:"number,omitempty"`

@@ -5,8 +5,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
-	"github.com/inttegro/inttegro-sdk-go/v14/response"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/response"
 )
 
 // Do executes a JSON API request. It is exported for use by resource packages;

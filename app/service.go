@@ -3,8 +3,8 @@ package app
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/internal/transport"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	"github.com/inttegro/inttegro-sdk-go/v15/internal/transport"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 // AppsService manages applications associated with Inttegro API keys.

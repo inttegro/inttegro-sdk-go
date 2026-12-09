@@ -1,7 +1,7 @@
 package purchaseintent
 
 import (
-	"github.com/inttegro/inttegro-sdk-go/v14/price"
+	"github.com/inttegro/inttegro-sdk-go/v15/price"
 )
 
 type Quantity struct {

@@ -3,7 +3,7 @@ package search
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
 )
 
 type Total struct {

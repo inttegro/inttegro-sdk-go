@@ -3,9 +3,9 @@ package payment
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/balancetransaction"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/payout"
+	"github.com/inttegro/inttegro-sdk-go/v15/balancetransaction"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/payout"
 )
 
 // Payment is the payment projection returned inside an order.

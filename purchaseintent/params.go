@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/price"
+	"github.com/inttegro/inttegro-sdk-go/v15/price"
 )
 
 type OriginalPriceParams struct {

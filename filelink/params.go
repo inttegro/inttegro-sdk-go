@@ -3,7 +3,7 @@ package filelink
 import (
 	"time"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/customdata"
+	"github.com/inttegro/inttegro-sdk-go/v15/customdata"
 )
 
 type CreateParams struct {

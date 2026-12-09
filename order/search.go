@@ -3,7 +3,7 @@ package order
 import (
 	"context"
 
-	"github.com/inttegro/inttegro-sdk-go/v14/search"
+	"github.com/inttegro/inttegro-sdk-go/v15/search"
 )
 
 // Search finds order projections owned by the authenticated application.

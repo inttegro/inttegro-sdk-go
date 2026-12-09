@@ -13,7 +13,7 @@ All official Inttegro SDKs expose the same API capabilities. This module adds Go
 ## Install
 
 ```bash
-go get github.com/inttegro/inttegro-sdk-go/v14
+go get github.com/inttegro/inttegro-sdk-go/v15
 ```
 
 Store your secret key in the server environment:
@@ -38,14 +38,14 @@ import (
 	"log"
 	"os"
 
-	inttegro "github.com/inttegro/inttegro-sdk-go/v14"
-	"github.com/inttegro/inttegro-sdk-go/v14/checkout"
-	"github.com/inttegro/inttegro-sdk-go/v14/customer"
-	"github.com/inttegro/inttegro-sdk-go/v14/money"
-	"github.com/inttegro/inttegro-sdk-go/v14/order"
-	"github.com/inttegro/inttegro-sdk-go/v14/price"
-	"github.com/inttegro/inttegro-sdk-go/v14/product"
-	"github.com/inttegro/inttegro-sdk-go/v14/request"
+	inttegro "github.com/inttegro/inttegro-sdk-go/v15"
+	"github.com/inttegro/inttegro-sdk-go/v15/checkout"
+	"github.com/inttegro/inttegro-sdk-go/v15/customer"
+	"github.com/inttegro/inttegro-sdk-go/v15/money"
+	"github.com/inttegro/inttegro-sdk-go/v15/order"
+	"github.com/inttegro/inttegro-sdk-go/v15/price"
+	"github.com/inttegro/inttegro-sdk-go/v15/product"
+	"github.com/inttegro/inttegro-sdk-go/v15/request"
 )
 
 func main() {
